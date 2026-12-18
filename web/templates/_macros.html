@@ -193,22 +193,23 @@
 {% endmacro %}
 
 {% macro group_tabs(group_key, extra=None) %}
-<div class="page-tabs">
+<nav class="page-tabs" aria-label="{{ nav_groups[group_key].label }}">
   {% for label, endpoint in nav_groups[group_key].tabs %}
-  <a href="{{ url_for(endpoint) }}"{{ ' class="active"' | safe if request.endpoint == endpoint }}>{{ label }}</a>
+  <a href="{{ url_for(endpoint) }}"{{ ' class="active" aria-current="page"' | safe if request.endpoint == endpoint }}>{{ label }}</a>
   {% endfor %}
   {% if extra %}
   {% for label, endpoint in extra %}
   <a href="{{ url_for(endpoint) }}" class="subtle">{{ label }}</a>
   {% endfor %}
   {% endif %}
-</div>
+</nav>
 {% endmacro %}
 
-{% macro path_input(label, name, mode="file", value="", required=False, placeholder="") %}
-<label>{{ label }}</label>
+{% macro path_input(label, name, mode="file", value="", required=False, placeholder="", field_id=None) %}
+{% set field_id = field_id or "path-" ~ name %}
+<label for="{{ field_id }}">{{ label }}</label>
 <div class="path-input-row">
-  <input type="text" name="{{ name }}" id="path-{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}"{{ " required" if required }}>
-  <button type="button" class="browse-btn btn-secondary" data-target="path-{{ name }}" data-mode="{{ mode }}">Browse&hellip;</button>
+  <input type="text" name="{{ name }}" id="{{ field_id }}" value="{{ value }}" placeholder="{{ placeholder }}"{{ " required" if required }}>
+  <button type="button" class="browse-btn btn-secondary" data-target="{{ field_id }}" data-mode="{{ mode }}">Browse&hellip;</button>
 </div>
 {% endmacro %}

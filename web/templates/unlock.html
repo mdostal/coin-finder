@@ -3,7 +3,7 @@
 {% block title %}coin-finder -- unlock{% endblock %}
 {% block content %}
 {{ m.group_tabs('unlock') }}
-<h2>Unlock a wallet</h2>
+<h1>Unlock a wallet</h1>
 
 <div class="banner {{ 'warning' if network_status != 'OFFLINE' else '' }}" style="{{ 'background:var(--bg-raised);border-color:var(--border);color:var(--text-dim);' if network_status == 'OFFLINE' else '' }}">
   Network status right now: <strong style="color:inherit">{{ network_status }}</strong>.
@@ -28,20 +28,20 @@
   if you need it again, run this again.
 </div>
 
-{% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+{% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
 
 <div class="card">
   <form method="post" action="{{ url_for('item_unlock') }}">
     {{ m.path_input("File to unlock (wallet file, or an Exodus seed.seco)", "target_path", mode="file", required=True) }}
 
-    <label>Kind</label>
-    <select name="kind">
+    <label for="kind">Kind</label>
+    <select id="kind" name="kind">
       <option value="btcrecover">Wallet file (BTCRecover)</option>
       <option value="exodus">Exodus seed.seco (hashcat)</option>
     </select>
 
-    <label>Candidate passwords/phrases (one per line)</label>
-    <textarea name="candidates" rows="6"></textarea>
+    <label for="candidates">Candidate passwords/phrases (one per line)</label>
+    <textarea id="candidates" name="candidates" rows="6"></textarea>
 
     {% if vault_entries %}
     <label>Saved vault entries to try</label>

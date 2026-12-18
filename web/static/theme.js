@@ -1,7 +1,7 @@
 (function () {
   var THEME_KEY = "coin-finder-theme";
   var PALETTE_KEY = "coin-finder-palette";
-  var DEFAULT_THEME = "dark";
+  var DEFAULT_THEME = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   var DEFAULT_PALETTE = "archival";
 
   function currentTheme() {
@@ -19,7 +19,8 @@
     document.documentElement.setAttribute("data-theme", theme);
     var toggles = document.querySelectorAll(".theme-toggle-btn");
     for (var i = 0; i < toggles.length; i++) {
-      toggles[i].textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      toggles[i].textContent = theme === "dark" ? "Dark mode ✓" : "Dark mode";
+      toggles[i].setAttribute("aria-pressed", String(theme === "dark"));
     }
   }
 

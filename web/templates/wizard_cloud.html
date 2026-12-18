@@ -3,13 +3,10 @@
 {% block title %}coin-finder -- attach {{ "Google Drive" if kind == "gdrive" else "a GCS bucket" }}{% endblock %}
 {% block content %}
 {{ m.group_tabs('sources') }}
-<h2>Attach {{ "Google Drive" if kind == "gdrive" else "a GCS bucket" }}</h2>
-<p>Multi-terabyte cloud storage can't be scanned by downloading it all
-first -- there isn't enough disk space or time for that. Instead, this
-attaches it as a folder your Mac can browse directly, fetching each file's
-contents only when something actually needs to read it.</p>
+<h1>Attach {{ "Google Drive" if kind == "gdrive" else "a GCS bucket" }}</h1>
+<p>Mount cloud storage read-only. The scan reads files over the network as needed.</p>
 
-{% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+{% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
 
 <div class="card">
   <h3 style="margin-top:0">Step 1 -- Install the tools</h3>
@@ -17,7 +14,7 @@ contents only when something actually needs to read it.</p>
   <p>&#x2713; rclone is installed.</p>
   {% else %}
   <p>Not installed yet.</p>
-  <form method="post" action="{{ url_for('mounts_install_rclone') }}">
+  <form method="post" action="{{ url_for('mounts_install_rclone') }}" onsubmit="return confirm('Install rclone and macFUSE with Homebrew?');">
     <button type="submit">Install now</button>
   </form>
   <p class="subtle">Installs <a href="https://rclone.org/">rclone</a> (does
@@ -59,8 +56,8 @@ contents only when something actually needs to read it.</p>
   <form method="post" action="{{ url_for('wizard_cloud_connect') }}">
     <input type="hidden" name="kind" value="{{ kind }}">
 
-    <label>Name this connection</label>
-    <input type="text" name="remote_name" placeholder="gdrive" required>
+    <label for="remote_name">Name this connection</label>
+    <input type="text" id="remote_name" name="remote_name" placeholder="gdrive" required>
 
     {% if kind == "gdrive" %}
     <label>Access level</label>
@@ -72,45 +69,32 @@ contents only when something actually needs to read it.</p>
     {% endfor %}
     {% endif %}
 
-    <p class="subtle" style="margin-top:1rem">Clicking Connect opens your
-    browser to sign in to Google and approve access -- the same "Allow"
-    screen you'd see for any app asking to use your account. It opens in
-    your regular browser, not inside this window. rclone only ever reads
-    your files (this project mounts everything read-only), never writes or
-    deletes anything. <strong>This is all most people need</strong> -- the
-    fields below are for a specific, rare situation, not a required step.</p>
-
+    <p>Connect opens Google in your browser. Check the permissions before approving access.</p>
     <details>
-      <summary>Advanced: use your own Google API credentials (optional, most people should skip this)</summary>
-      <p class="subtle">Leave both blank -- the button above already uses rclone's own shared
-      credentials and works without anything here. Only fill this in if Google has specifically
-      throttled the shared credentials for you (rare, only happens with very heavy scanning), and
-      only with a REAL client ID/secret from
-      <a href="https://rclone.org/drive/#making-your-own-client-id">Google Cloud Console via rclone's
-      guide</a> -- a real client ID always ends in ".apps.googleusercontent.com". Typing anything
-      else here (a password, a made-up name) will fail with a confusing Google error page instead of
-      working -- if in doubt, leave this blank. Your client secret is stored in the vault (Portunus),
-      never in this app's own plaintext state.</p>
-      <label>Client ID</label>
-      <input type="text" name="client_id" autocomplete="off" placeholder="123...-abc...apps.googleusercontent.com">
-      <label>Client Secret</label>
-      <input type="password" name="client_secret" autocomplete="off">
+      <summary>Optional Google API credentials</summary>
+      <p>Leave both fields blank to use the shared rclone client. If you hit rate limits, see
+      <a href="https://rclone.org/drive/#making-your-own-client-id">how to create a client</a>.
+      Coin Finder saves the client secret in the vault.</p>
+      <label for="client_id">Client ID</label>
+      <input type="text" id="client_id" name="client_id" autocomplete="off" placeholder="123...-abc...apps.googleusercontent.com">
+      <label for="client_secret">Client Secret</label>
+      <input type="password" id="client_secret" name="client_secret" autocomplete="off">
     </details>
 
     <button type="submit">Connect</button>
   </form>
 </div>
 
-<div class="card">
-  <h3 style="margin-top:0">Not sure about a step? Ask AI</h3>
-
+<details class="card">
+  <summary>Ask AI about setup</summary>
+  <p>Optional help sends your question to Anthropic. Keep passwords and wallet information out of your question.</p>
   <p id="ai-checking" class="subtle">Checking for a saved API key&hellip;</p>
 
   <div id="ai-assist" style="display:none">
-    <label>Question</label>
+    <label for="ai-question">Question</label>
     <textarea id="ai-question" rows="2" placeholder="What's the difference between the access levels? / Where do I get a client id?"></textarea>
     <button type="button" id="ai-ask-btn">Ask</button>
-    <div id="ai-answer" class="subtle" style="margin-top:0.75rem"></div>
+    <div role="status" id="ai-answer" class="subtle" style="margin-top:0.75rem"></div>
     <form method="post" action="{{ url_for('ai_assist_key_clear') }}" style="margin-top:0.75rem">
       <input type="hidden" name="kind" value="{{ kind }}">
       <button type="submit" class="btn-secondary">Forget saved API key</button>
@@ -118,31 +102,21 @@ contents only when something actually needs to read it.</p>
   </div>
 
   <div id="ai-key-form" style="display:none">
-    <p class="subtle">Bring your own <a href="https://console.anthropic.com/settings/keys">Anthropic API key</a>
-    to get a plain-English answer to anything on this page (client id, scopes,
-    whatever's unclear) instead of guessing. Optional -- everything above
-    works without this. The key is stored in the vault (Portunus), and each
-    question here sends only your typed question plus this page's own
-    context to Anthropic's API, never any wallet data. See the
-    <a href="{{ url_for('network_page') }}">Network</a> page for the full
-    accounting.</p>
+    <p>Use your own <a href="https://console.anthropic.com/settings/keys">Anthropic API key</a>.
+    It is stored in the vault. <a href="{{ url_for('network_page') }}">Network details</a></p>
     <form method="post" action="{{ url_for('ai_assist_key') }}">
       <input type="hidden" name="kind" value="{{ kind }}">
-      <label>Anthropic API key</label>
-      <input type="password" name="api_key" placeholder="sk-ant-..." required>
+      <label for="api_key">Anthropic API key</label>
+      <input type="password" id="api_key" name="api_key" placeholder="sk-ant-..." required>
       <button type="submit">Save key</button>
     </form>
   </div>
 
   <script src="{{ url_for('static', filename='ai_assist.js') }}"></script>
-</div>
+</details>
 
 <div class="card">
-  <h3 style="margin-top:0">Step 3 -- Mount it</h3>
-  <p>Once you've done steps 1 and 2, head to the
-  <a href="{{ url_for('mounts_page') }}">Mounts page</a> to actually attach
-  it and check it's working -- that page shows a real, live status (not
-  just "it didn't error"), and lets you add it to your saved scan targets
-  once it's confirmed healthy.</p>
+  <h3>Step 3 · Mount the folder</h3>
+  <a href="{{ url_for('mounts_page') }}">Open Mounts</a> to check the connection and save the folder.
 </div>
 {% endblock %}

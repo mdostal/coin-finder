@@ -2,11 +2,8 @@
 {% import "_macros.html" as m with context %}
 {% block title %}coin-finder -- jobs{% endblock %}
 {% block content %}
-<h2>Jobs</h2>
-<p>Every background job this app has run, across every page -- a scan, an
-unlock attempt, a drive crawl. This page has a fixed address, so a job
-started from anywhere is still checkable here even after you've navigated
-away from wherever you started it.</p>
+<h1>Jobs</h1>
+<p>Track background work here. You can pause and resume scans and balance checks.</p>
 
 <div class="card">
   {% if jobs %}
@@ -36,7 +33,7 @@ away from wherever you started it.</p>
     </tbody>
   </table>
   {% else %}
-  <p class="empty">No jobs yet this session.</p>
+  <p class="empty">No jobs yet. <a href="{{ url_for('index') }}">Start a scan</a> or <a href="{{ url_for('scans_page') }}">review past scans</a>.</p>
   {% endif %}
 </div>
 

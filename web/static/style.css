@@ -7,83 +7,58 @@
 }
 
 :root {
-  /* Warm, ledger-dark palette -- an old vault at night, not a generic
-     teal-on-slate SaaS dashboard. Grounded in the actual subject: digging
-     old, buried value back out. */
-  --bg: #14110d;
-  --bg-raised: #1c180f;
-  --bg-inset: #0e0b07;
-  --border: #332a1b;
-  --border-strong: #4a3c22;
-  --text: #f2ead9;
-  --text-dim: #ab9c81;
-
-  /* Brand/interactive -- brass. Reserved for links, buttons, active nav,
-     brand mark, and "you found something" emphasis. Never used for
-     job/connection status, which gets its own semantic tokens below. */
-  --accent: #d6a54f;
-  --accent-dim: #a67f3b;
-  --accent-bright: #eec87c;
-  --accent-ink: #241a08; /* text color ON a solid accent surface (buttons) */
-
-  /* Semantic state -- deliberately a different hue from --accent so
-     "the job succeeded" never gets visually confused with "the brand
-     color" or "this row has money in it". */
-  --success: #6fae7f;
-  --success-bg: #17241a;
-  --warning: #e0b34a;
-  --warning-bg: #2a2213;
-  --warning-border: #4a3a10;
-  --error: #d1594f;
-  --error-bg: #2b1815;
-  --error-border: #4a1a1e;
-  --info: #6ea3cf;
-
-  /* Wax-seal "CONFIRMED FIND" treatment -- deliberately a third hue,
-     distinct from both --accent (brand/brass) and --success/--warning/
-     --error (job status), so a real non-zero balance reads as its own
-     unmistakable category in a long, mostly-zero-balance list, not just
-     a brighter shade of the existing gold highlight. */
-  --seal: #c65340;
-  --seal-ink: #fbe9e2;
-
-  --radius: 10px;
-  --radius-sm: 7px;
+  color-scheme: dark;
+  --bg: #0d1a1c;
+  --bg-raised: var(--cf-color-neutral);
+  --bg-inset: #0b1718;
+  --border: #3c514e;
+  --border-strong: #78928f;
+  --text: var(--cf-color-surface);
+  --text-dim: #c0d3ce;
+  --accent: var(--cf-color-primary);
+  --accent-dim: #deb152;
+  --accent-bright: #ffe2a5;
+  --accent-ink: var(--cf-color-neutral);
+  --success: #8de5bc;
+  --success-bg: #12352b;
+  --warning: #ffda8e;
+  --warning-bg: #332714;
+  --warning-border: #936927;
+  --error: #ffb7ae;
+  --error-bg: #3d201f;
+  --error-border: #bd6455;
+  --info: #98d1fa;
+  --seal: #a03628;
+  --seal-ink: #fff;
+  --radius: var(--cf-border-radius-medium);
+  --radius-sm: var(--cf-border-radius-small);
   --mono: "SF Mono", "Menlo", "Consolas", monospace;
-  --sans: -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Fraunces", Georgia, "Iowan Old Style", serif;
+  --sans: var(--cf-typography-font-body), sans-serif;
+  --display: var(--cf-typography-font-heading), Georgia, serif;
 }
 
-/* Light theme -- same warm/brass identity, paper-and-ink instead of
-   vault-at-night. Manually toggled (button in the top nav, web/static/
-   theme.js), not tied to the OS setting -- this app has always been
-   dark by default and stays that way unless the user opts out. */
 :root[data-theme="light"] {
-  --bg: #f7f1e2;
-  --bg-raised: #fffbf1;
-  --bg-inset: #ece0c3;
-  --border: #dccea0;
-  --border-strong: #c3ac74;
-  --text: #2a2013;
-  --text-dim: #6d5c3c;
-
-  --accent: #9c6c26;
-  --accent-dim: #7d551d;
-  --accent-bright: #b98431;
-  --accent-ink: #fffaf0;
-
-  --success: #3f7a54;
-  --success-bg: #e2efe3;
-  --warning: #96701c;
-  --warning-bg: #f3e8cb;
-  --warning-border: #d9c283;
-  --error: #a13f34;
-  --error-bg: #f4e0dc;
-  --error-border: #dbb2a6;
-  --info: #3c6e94;
-
-  --seal: #8a2e22;
-  --seal-ink: #fdf3ea;
+  color-scheme: light;
+  --bg: var(--cf-color-surface);
+  --bg-raised: #fff;
+  --bg-inset: #f0f4f1;
+  --border: #c8d1ca;
+  --border-strong: #728481;
+  --text: var(--cf-color-neutral);
+  --text-dim: #405653;
+  --accent: var(--cf-color-secondary);
+  --accent-dim: #186862;
+  --accent-bright: #0c4c47;
+  --accent-ink: #fff;
+  --success: #185a41;
+  --success-bg: #daf3e5;
+  --warning: #714608;
+  --warning-bg: #fff4cb;
+  --warning-border: #b2883c;
+  --error: #912b20;
+  --error-bg: #ffebe8;
+  --error-border: #db9b95;
+  --info: #215578;
 }
 
 /* ============ Named color palettes (uio-02) ============
@@ -139,9 +114,9 @@
   --text: #161d20;
   --text-dim: #3b474b;
 
-  --accent: #8c6a22;
+  --accent: #70501a;
   --accent-dim: #6b511a;
-  --accent-bright: #ad8938;
+  --accent-bright: #694e18;
   --accent-ink: #fffbf0;
 
   --success: #257a4e;
@@ -198,9 +173,9 @@
   --text: #241d10;
   --text-dim: #5b4f34;
 
-  --accent: #9a5f06;
+  --accent: #805004;
   --accent-dim: #7a4a04;
-  --accent-bright: #b87a12;
+  --accent-bright: #785012;
   --accent-ink: #fff8e8;
 
   --success: #1f7a3d;
@@ -232,108 +207,96 @@ body {
 }
 
 .page {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 1.75rem;
+  width: min(1060px, 92%);
+  margin-inline: auto;
 }
-
-header.topbar {
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2.25rem;
-  background: linear-gradient(180deg, var(--bg-raised), var(--bg) 140%);
+main {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
-
-header.topbar .page {
+:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+main:focus { outline: none !important; }
+.skip-link {
+  position: absolute;
+  top: -8rem;
+  left: 1rem;
+  padding: 1rem;
+  background: var(--bg-raised);
+}
+.skip-link:focus { top: 1rem; z-index: 1; }
+.topbar { background: var(--bg-raised); border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+.topbar .page, .brand, .topnav, .utilities, .page-tabs, .shortcuts {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding-top: 1.15rem;
-  padding-bottom: 1.15rem;
+  gap: var(--cf-spacing-3);
 }
-
-.brand {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.35rem;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.brand span {
-  color: var(--accent);
-}
-
-nav.topnav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
-  margin-left: auto;
-}
-nav.topnav a {
-  color: var(--text-dim);
-  text-decoration: none;
-  font-size: 0.88rem;
-  padding: 0.2rem 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-nav.topnav a:hover {
-  color: var(--text);
-  border-bottom-color: var(--accent-dim);
-}
-
-.nav-single.active {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
-
-/* In-page tab strip (_macros.html's group_tabs()) -- shown at the top of
-   every page within a nav group (Sources/Unlock/About), so switching
-   between e.g. Manage/Cloud/Scan is a real page-level tab, not a hover
-   dropdown that duplicates the top nav link's destination. */
-.page-tabs {
-  display: flex;
-  gap: 0.3rem;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.75rem;
-  padding-bottom: 0;
-}
-.page-tabs a {
-  color: var(--text-dim);
-  text-decoration: none;
-  font-size: 0.86rem;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.page-tabs a:hover { color: var(--text); }
-.page-tabs a.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
-.page-tabs a.subtle { color: var(--text-dim); font-size: 0.8rem; margin-left: auto; }
-
-.jobs-chip {
+.topbar .page { justify-content: space-between; padding-block: .85rem; }
+.brand { font: 600 1.4rem var(--display); color: var(--text); text-decoration: none; white-space: nowrap; }
+.topnav, .page-tabs, .shortcuts { flex-wrap: wrap; }
+.topnav a, .page-tabs a, .shortcuts a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--warning);
+  justify-content: center;
+  min-height: 44px;
+  padding: .35rem .55rem;
+  color: var(--text-dim);
   text-decoration: none;
-  border: 1px solid var(--warning);
-  border-radius: 999px;
-  padding: 0.22rem 0.65rem;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  font-size: .94rem;
+  font-weight: 550;
 }
-.jobs-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
-.jobs-chip .dot.idle { background: var(--text-dim); }
-.jobs-chip:hover { border-color: var(--text); color: var(--text); }
-
+.topnav a.active, .topnav a:hover, .page-tabs a:hover {
+  color: var(--accent);
+  background: var(--bg-inset);
+  border-radius: var(--radius-sm);
+}
+.page-tabs { gap: .45rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+.page-tabs a { border-bottom: 3px solid transparent; }
+.page-tabs a.active { border-color: var(--accent); color: var(--text); font-weight: 700; }
+.page-tabs a.subtle { margin-left: auto; color: var(--accent); font-weight: 600; }
+.shortcuts a { color: var(--accent); text-decoration: underline; }
+.scan-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
+.scan-form.card { margin: 0; }
+.scan-form .radio-row { min-height: 44px; margin-bottom: 1rem; }
+.review-note { align-self: center; }
+.review-note h2 { font-size: 1.4rem; }
+.review-note p { margin: .5rem 0; }
+.shortcuts { margin-block: 1rem; }
+@media (max-width: 1030px) {
+  .topbar .page { flex-wrap: wrap; row-gap: .35rem; }
+  .topnav { order: 1; width: 100%; justify-content: space-between; gap: .3rem; }
+}
+@media (max-width: 760px) {
+  .scan-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .page-tabs, .topnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .page-tabs a.subtle { margin-left: 0; }
+  .page-tabs a, .topnav a { font-size: .87rem; padding: .3rem; text-align: center; }
+  .page-tabs, .topbar { margin-bottom: 1rem; }
+  .brand { font-size: 1.1rem; gap: .4rem; }
+  .brand img { width: 32px; height: 32px; }
+  .utilities { gap: .4rem; }
+  .topbar .page { padding-block: .4rem; }
+  .utilities .theme-toggle-btn, .utilities .conn-status { padding-inline: .45rem; }
+  table { display: block; overflow-x: auto; }
+  td, th { min-width: 6rem; }
+  input, select, textarea { font-size: 1rem !important; }
+  .scan-form > button { width: 100%; }
+}
+@media (max-width: 359px) {
+  .brand img { display: none; }
+  .topbar .page { column-gap: .2rem; }
+}
+h1 { font-size: clamp(1.85rem, 4vw, var(--cf-typography-scale-3xl)); margin-bottom: .6rem; }
+main > p { max-width: 74ch; }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+input, select, button, textarea, pre, img { max-width: 100%; min-width: 0; }
+input:not([type=checkbox], [type=radio], [type=hidden]), select, button, summary { min-height: 44px; }
+input:is([type=checkbox],[type=radio]) { width: 1.15rem; height: 1.15rem; flex: none; }
+input::placeholder, textarea::placeholder { opacity: 1; color: var(--text-dim); }
+a { text-underline-offset: .18em; }
 h1, h2, h3 {
   font-family: var(--display);
   font-weight: 600;
@@ -354,9 +317,9 @@ a:hover { color: var(--accent-bright); }
   background: var(--bg-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.6rem 1.7rem;
+  padding: clamp(1rem, 3vw, var(--cf-spacing-8));
   margin-bottom: 1.6rem;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 14px rgba(8, 30, 30, .05);
 }
 
 .subtle { color: var(--text-dim); font-size: 0.88rem; }
@@ -582,7 +545,8 @@ pre {
 .conn-status {
   display: inline-flex;
   align-items: center;
-  margin-left: 0.75rem;
+  min-height: 44px;
+  text-decoration: none;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -591,7 +555,7 @@ pre {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  cursor: default;
+  cursor: pointer;
 }
 .conn-offline { color: var(--success); }
 .conn-online { color: var(--info); }
@@ -1082,3 +1046,21 @@ input[type=number]:focus {
   outline: none;
   border-color: var(--accent-dim);
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  button:active { transform: none; }
+}
+
+.setup-options { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.setup-options .card { margin: 0; text-decoration: none; }
+.setup-options strong { display: block; font: 600 1.3rem var(--display); }
+.setup-options span { display: block; margin-top: .4rem; color: var(--text-dim); }
+.setup-options a:hover { border-color: var(--accent); }
+
+.network-link { text-decoration: none; }
+.conn-offline { color: var(--text-dim); }
+:is(input[type=text], input[type=password], textarea, select) { border-color: var(--border-strong); }
+details.card > summary { font-size: 1rem; line-height: 44px; color: var(--text); }
+details.card:not([open]) { padding-block: .45rem; }

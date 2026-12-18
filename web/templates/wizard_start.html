@@ -1,36 +1,16 @@
 {% extends "base.html" %}
-{% block title %}coin-finder -- setup wizard{% endblock %}
+{% block title %}Coin Finder · Guided setup{% endblock %}
 {% block content %}
-<h2>Setup wizard</h2>
-<p>What do you want to scan? Pick one and this will walk you through it.</p>
-
-<div class="card">
-  <form method="post" action="{{ url_for('wizard_choose') }}">
-    <label style="margin-top:0">
-      <input type="radio" name="target_type" value="local" checked style="width:auto;display:inline;margin-right:0.5rem">
-      A folder I already know the path to
-    </label>
-    <p class="subtle" style="margin-left:1.5rem">Takes you straight to the regular scan form.</p>
-
-    <label>
-      <input type="radio" name="target_type" value="volume" style="width:auto;display:inline;margin-right:0.5rem">
-      A physical drive that's already plugged in
-    </label>
-    <p class="subtle" style="margin-left:1.5rem">Shows every drive macOS currently sees mounted, so you don't have to hunt for the path yourself.</p>
-
-    <label>
-      <input type="radio" name="target_type" value="gdrive" style="width:auto;display:inline;margin-right:0.5rem">
-      My Google Drive (including ones too big to download)
-    </label>
-    <p class="subtle" style="margin-left:1.5rem">Walks through attaching Drive so it can be scanned without downloading it all first.</p>
-
-    <label>
-      <input type="radio" name="target_type" value="gcs" style="width:auto;display:inline;margin-right:0.5rem">
-      A Google Cloud Storage (GCS) bucket
-    </label>
-    <p class="subtle" style="margin-left:1.5rem">Same idea as Drive, for a GCS bucket.</p>
-
-    <button type="submit" style="margin-top:1rem">Continue</button>
-  </form>
-</div>
+<h1>Where is your backup?</h1>
+<p>Choose a source to see the next step. This won’t start a scan.</p>
+<nav class="setup-options" aria-label="Backup sources">
+  {% for title, detail, destination in [
+    ('Local folder', 'Browse for a folder or paste a path.', url_for('index')),
+    ('External drive', 'Review connected volumes on macOS.', url_for('targets_page')),
+    ('Google Drive', 'Connect Drive as a read-only folder.', url_for('wizard_cloud', kind='gdrive')),
+    ('Cloud Storage', 'Connect a Google Cloud Storage bucket.', url_for('wizard_cloud', kind='gcs'))
+  ] %}
+  <a class="card" href="{{ destination }}"><strong>{{ title }} →</strong><span>{{ detail }}</span></a>
+  {% endfor %}
+</nav>
 {% endblock %}
