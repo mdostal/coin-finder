@@ -19,7 +19,7 @@
     document.documentElement.setAttribute("data-theme", theme);
     var toggles = document.querySelectorAll(".theme-toggle-btn");
     for (var i = 0; i < toggles.length; i++) {
-      toggles[i].textContent = theme === "dark" ? "Dark mode ✓" : "Dark mode";
+      toggles[i].textContent = "Dark mode";
       toggles[i].setAttribute("aria-pressed", String(theme === "dark"));
     }
   }

@@ -565,7 +565,19 @@ pre {
   font-size: 0.74rem;
   padding: 0.3rem 0.7rem;
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
+.theme-toggle-btn::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+.theme-toggle-btn[aria-pressed="true"]::before { background: currentColor; }
 
 .progress-bar {
   background: var(--bg-inset);
