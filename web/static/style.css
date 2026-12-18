@@ -1128,3 +1128,52 @@ button.browse-btn:disabled { color: var(--text); background: var(--bg-inset); }
   @keyframes spin { to { transform: rotate(360deg); } }
 }
 button[aria-busy="true"] { pointer-events: none; }
+
+input[type=text], input[type=password], input[type=number], textarea, select { border-color: var(--border-strong); }
+:root[data-theme="light"] :is(input[type=text], input[type=password], input[type=number], textarea, select) { background: #fff; }
+.page-tabs a.subtle {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding-inline: .9rem;
+  margin-block: .25rem;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 650;
+  text-decoration: none;
+  margin-right: .75rem;
+}
+.cta:hover { filter: brightness(1.08); }
+.empty-state { padding: 2rem 1.25rem; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--radius-md, 12px); }
+.empty-state h2 { margin-top: 0; font-size: 1.3rem; }
+.empty-state p { margin-inline: auto; }
+.card .empty-state { border: 0; padding-block: 1rem; }
+.status-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.5rem; padding: 0; }
+.status-strip > div { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem .9rem; }
+.status-strip dt { font-size: .82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+.status-strip dd { margin: 0; font-weight: 650; font-size: 1.05rem; }
+.first-run { margin-top: 1.5rem; }
+@media (max-width: 760px) {
+  .topnav, .page-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: .2rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .topnav a, .page-tabs a { flex: 0 0 auto; font-size: .92rem; padding: .3rem .8rem; scroll-snap-align: start; }
+  .page-tabs a.subtle { margin-left: 0; }
+  .status-strip { grid-template-columns: 1fr; gap: .5rem; }
+  .cta { width: 100%; justify-content: center; margin: .25rem 0; }
+}
+
+.keys { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 3rem; padding-block: 1.25rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: .88rem; }
+kbd { font: 600 .82rem var(--mono, ui-monospace, monospace); padding: .1rem .4rem; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg-inset); color: var(--text); }
+@media (hover: none) { .keys { display: none; } }

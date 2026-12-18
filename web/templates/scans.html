@@ -26,6 +26,10 @@
   </tbody>
 </table>
 {% else %}
-<p class="empty">No scans recorded yet -- run a <a href="{{ url_for('index') }}">scan</a> first.</p>
+<div class="empty-state">
+  <h2>No scans yet</h2>
+  <p>Finished scans are listed here so you can reopen their results.</p>
+  <a class="cta" href="{{ url_for('index') }}">Start your first scan</a>
+</div>
 {% endif %}
 {% endblock %}

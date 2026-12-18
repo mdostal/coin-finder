@@ -63,6 +63,11 @@
 
 <h1>Find wallet backups</h1>
 <p>Search a folder or drive you own. Local discovery works offline.</p>
+<dl class="status-strip" aria-label="Where things stand">
+  <div><dt>Findings</dt><dd><a href="{{ url_for('findings_page') }}">{{ findings_count }}</a></dd></div>
+  <div><dt>Files already scanned</dt><dd>{{ scan_index_count }}</dd></div>
+  <div><dt>Network</dt><dd>Only when you check balances</dd></div>
+</dl>
 <div class="scan-layout">
   <form class="card scan-form" method="post" action="{{ url_for('start_scan') }}">
     {{ m.path_input("Directory to scan", "input_dir", mode="directory", value=attempted_dir|default(""), placeholder="Paste a folder path", required=True) }}
@@ -75,6 +80,9 @@
     <a href="{{ url_for('network_page') }}">What goes online?</a>
   </aside>
 </div>
+{% if not findings_count and not scan_index_count %}
+<p class="first-run">New here? <a class="cta" href="{{ url_for('wizard_start') }}">Start guided setup</a></p>
+{% endif %}
 <nav class="shortcuts" aria-label="Other tools">
   <a href="{{ url_for('scans_page') }}">Past scans</a>
   <a href="{{ url_for('lookup_form') }}">Quick lookup</a>

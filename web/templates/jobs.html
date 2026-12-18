@@ -33,7 +33,11 @@
     </tbody>
   </table>
   {% else %}
-  <p class="empty">No jobs yet. <a href="{{ url_for('index') }}">Start a scan</a> or <a href="{{ url_for('scans_page') }}">review past scans</a>.</p>
+  <div class="empty-state">
+    <h2>Nothing running</h2>
+    <p>Scans and balance checks appear here with progress, so you can pause or resume them.</p>
+    <a class="cta" href="{{ url_for('index') }}">Start a scan</a> <a href="{{ url_for('scans_page') }}">Review past scans</a>
+  </div>
   {% endif %}
 </div>
 

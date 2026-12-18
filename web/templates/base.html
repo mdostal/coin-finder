@@ -41,6 +41,10 @@ document.documentElement.setAttribute("data-palette", localStorage.getItem("coin
 <main class="page" id="main" tabindex="-1">
 {% block content %}{% endblock %}
 </main>
+<footer class="page keys" aria-label="Keyboard shortcuts">
+  <span><kbd>/</kbd> focus the path</span>
+  <span><kbd>g</kbd> then <kbd>s</kbd> sources · <kbd>f</kbd> findings · <kbd>j</kbd> jobs · <kbd>p</kbd> past scans · <kbd>u</kbd> settings</span>
+</footer>
 <script src="{{ url_for('static', filename='connectivity.js') }}"></script>
 <script src="{{ url_for('static', filename='browse.js') }}"></script>
 <script src="{{ url_for('static', filename='theme.js') }}"></script>

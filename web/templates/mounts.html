@@ -55,7 +55,11 @@
     </tbody>
   </table>
   {% else %}
-  <p class="empty">No active mounts.</p>
+  <div class="empty-state">
+    <h2>No cloud drives mounted</h2>
+    <p>A mount makes a cloud folder readable like a local one, so you can scan it.</p>
+    <a class="cta" href="{{ url_for('wizard_cloud') }}">Connect a cloud drive</a>
+  </div>
   {% endif %}
 </div>
 
