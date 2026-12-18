@@ -20,7 +20,7 @@ document.documentElement.setAttribute("data-palette", localStorage.getItem("coin
 <header class="topbar">
   <div class="page">
     <a class="brand" href="{{ url_for('index') }}" aria-label="Coin Finder home">
-      <img src="{{ url_for('static', filename='icon/icon-180.png') }}" width="40" height="40" alt="">Coin Finder
+      <img src="{{ url_for('static', filename='icon/icon-256.png') }}" width="40" height="40" alt="">Coin Finder
     </a>
     <nav class="topnav" aria-label="Main">
       {% for group, endpoint, label in [

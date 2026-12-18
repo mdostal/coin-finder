@@ -165,3 +165,25 @@ aside strong { display: block; color: var(--accent); }
   .file button:hover, .choices button[aria-selected="false"]:hover { background: var(--paper); }
   summary:hover { color: var(--accent); }
 }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--cf-border-radius-medium); }
+.shots figcaption { color: var(--muted); font-size: .94rem; padding-top: .6rem; }
+.flow .tag { display: block; font: 700 .8rem/1.4 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: .6rem; }
+.flow li.online { border-top-style: dashed; border-top-color: var(--gold); }
+.flow li.online .tag { color: var(--accent); }
+.flow strong { padding-block: .2rem .5rem; }
+.checklist { list-style: none; padding: 0; margin: .75rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: var(--muted); }
+.checklist li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: .5rem; }
+@media (max-width: 800px) { .shots { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div:first-child > * { animation: rise 520ms cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero > div:first-child > :nth-child(2) { animation-delay: 70ms; }
+  .hero > div:first-child > :nth-child(3) { animation-delay: 140ms; }
+  .hero > div:first-child > :nth-child(4) { animation-delay: 210ms; }
+  .art { animation: rise 700ms cubic-bezier(.2,.8,.2,1) 120ms backwards; }
+  @keyframes rise { from { opacity: .35; transform: translateY(12px); } }
+  @keyframes tick { from { transform: scale(.6); opacity: 0; } }
+  .terminal [role=status]:not(:empty) { animation: tick 220ms ease-out; }
+}

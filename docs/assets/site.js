@@ -59,3 +59,4 @@ copy.addEventListener("click", async () => {
     status.textContent = "Commands selected. Use your device’s Copy command.";
   }
 });
+

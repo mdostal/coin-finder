@@ -82,19 +82,21 @@
       <div class="panels">
         <div class="stage" id="scan">
           <div><h3>Search a backup</h3><p>Local discovery checks file names and contents. You can pause and resume from Jobs.</p></div>
-          <dl><dt>Example archive</dt><dd>✓ Scan complete</dd><dt>Files checked</dt><dd>1,248</dd><dt>Possible wallets</dt><dd>2 files</dd></dl>
+          <dl><dt>Example archive</dt><dd>✓ Scan complete</dd><dt>Files checked</dt><dd>1,248</dd><dt>Duplicates skipped</dt><dd>312</dd><dt>Possible wallets</dt><dd>4 files</dd></dl>
         </div>
         <div class="stage" id="findings">
-          <div><h3>Review two matches</h3><p>Two possible wallets in 1,248 files. Star a file to add it to the example watchlist.</p></div>
+          <div><h3>Review four matches</h3><p>Four possible wallets in 1,248 files. Star a file to add it to the example watchlist.</p></div>
           <div class="ledger">
             <div class="ledger-head"><strong>Example archive</strong><span role="status">1 watched</span></div>
             <div class="file"><span><strong>wallet.dat</strong><small>Bitcoin Core · Staged copy</small></span><button hidden aria-label="Watch wallet.dat" aria-pressed="true">★</button></div>
             <div class="file"><span><strong>seed.seco</strong><small>Exodus · Review needed</small></span><button hidden aria-label="Watch seed.seco" aria-pressed="false">☆</button></div>
+            <div class="file"><span><strong>keystore-2017.json</strong><small>Ethereum keystore · Encrypted</small></span><button hidden aria-label="Watch keystore-2017.json" aria-pressed="false">☆</button></div>
+            <div class="file"><span><strong>notes-old.txt</strong><small>Possible password note · Review before use</small></span><button hidden aria-label="Watch notes-old.txt" aria-pressed="false">☆</button></div>
           </div>
         </div>
         <div class="stage" id="report">
           <div><h3>Decide what to do next</h3><p>An encrypted wallet needs its password. Keep the original safe and work offline with a copy.</p></div>
-          <dl><dt>wallet.dat</dt><dd>Encrypted</dd><dt>Balance</dt><dd>Unchecked</dd><dt>Next step</dt><dd>Review offline</dd></dl>
+          <dl><dt>wallet.dat</dt><dd>Encrypted</dd><dt>Source</dt><dd>Staged copy</dd><dt>Balance</dt><dd>Unchecked</dd><dt>Next step</dt><dd>Review offline</dd></dl>
         </div>
       </div>
     </div>
@@ -102,6 +104,16 @@
 
   <section id="features">
     <h2>What you can investigate</h2>
+    <div class="shots">
+      <figure>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/scan-dark.webp"><img src="assets/shots/scan-light.webp" width="1120" height="700" loading="lazy" alt="The scan screen: a folder path field with Browse, a Start scan button and a note about what goes online."></picture>
+        <figcaption>Scan a folder you own. Local discovery works offline.</figcaption>
+      </figure>
+      <figure>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/settings-dark.webp"><img src="assets/shots/settings-light.webp" width="1120" height="700" loading="lazy" alt="The settings screen: dark mode switch and three color palettes."></picture>
+        <figcaption>Three palettes, each with a light and dark mode.</figcaption>
+      </figure>
+    </div>
     <div class="features">
       <details open>
         <summary>Search drives and email</summary>
@@ -124,10 +136,10 @@
 
   <section id="workflow">
     <h2>How it works</h2>
-    <ol class="flow">
-      <li><strong>01 · Find locally</strong>Scan a folder you own. Coin Finder saves progress as it goes and skips shortcuts that loop back to the same folder.</li>
-      <li><strong>02 · Review locally</strong>Inspect matches and staged files in the local web app. Protect the output folder like your original wallet.</li>
-      <li><strong>03 · Check online</strong>In the web app, choose which public addresses to send to blockchain lookup services. Providers can link requests to your IP. Results save as they arrive.</li>
+    <ol class="flow" aria-label="How data moves">
+      <li class="local"><span class="tag">Stays on this computer</span><strong>01 · Find locally</strong>Scan a folder you own. Coin Finder saves a checkpoint (its place in the scan) as it goes, so you can resume, and skips shortcuts that loop back to the same folder.</li>
+      <li class="local"><span class="tag">Stays on this computer</span><strong>02 · Review locally</strong>Inspect matches in the local web app. A staged copy is a safe duplicate of each wallet file. Protect the output folder like your original wallet.</li>
+      <li class="online"><span class="tag">Only if you choose</span><strong>03 · Check online</strong>Select which public addresses to send to blockchain explorers (public lookup websites). Providers can link requests to your IP. Results save as they arrive.</li>
     </ol>
     <aside><strong>What leaves your computer?</strong> <ul>
       <li>Cloud scans read through Google with your permission.</li>
@@ -138,7 +150,11 @@
 
   <section id="install">
     <h2>Install Coin Finder</h2>
-    <p>Use Git and Python 3.12 in a macOS or Linux terminal. Start with a copy of a backup you own.</p>
+    <ul class="checklist">
+      <li>macOS or Linux with a terminal</li>
+      <li>Git and Python 3.12</li>
+      <li>A copy of a backup you own</li>
+    </ul>
     <div class="terminal">
       <button hidden id="copy">Copy commands</button>
       <pre><code>git clone https://github.com/mdostal/coin-finder.git
@@ -157,6 +173,7 @@ python web/app.py</code></pre>
 </main>
 <footer class="wrap bar">
   <span>Coin Finder · MIT</span>
+  <a href="https://github.com/mdostal/coin-finder/blob/main/CHANGELOG.md">Changelog</a>
   <a href="https://github.com/mdostal/coin-finder/blob/main/docs/wallet_recovery_reference.md">Wallet recovery reference</a>
   <a href="https://github.com/mdostal/coin-finder/issues">Report an issue ↗</a>
 </footer>
