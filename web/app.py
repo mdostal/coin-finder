@@ -68,7 +68,7 @@ from web.scan_settings import (
     set_mode,
     set_overrides,
 )
-from tools.scan_index import DEFAULT_DB_PATH as SCAN_INDEX_DB_PATH, clear_scan_index, list_scanned_files
+from tools.scan_index import DEFAULT_DB_PATH as SCAN_INDEX_DB_PATH, clear_scan_index, count_scanned_files
 from web import ai_assist
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -126,6 +126,12 @@ def create_app(host="127.0.0.1"):
         # no route needs to pass this explicitly.
         return {"active_nav_group": _NAV_GROUP_BY_ENDPOINT.get(request.endpoint), "nav_groups": _NAV_GROUPS}
 
+    @app.errorhandler(404)
+    def unavailable(error):
+        if request.path.startswith(("/api/", "/static/")):
+            return error
+        return render_template("unavailable.html"), 404
+
     @app.route("/healthz")
     def healthz():
         """
@@ -144,7 +150,7 @@ def create_app(host="127.0.0.1"):
                 "network_status": status,
                 "features": {
                     "unlock": "requires OFFLINE -- refuses to run otherwise" if status != "OFFLINE" else "available",
-                    "scan": "available (uses public blockchain/coin APIs -- needs network)" if status != "OFFLINE" else "unavailable while offline (balance checks need network)",
+                    "scan": "local discovery works offline. Balance checks need network access.",
                     "drive_scan": "available (needs network for Google's API)" if status != "OFFLINE" else "unavailable while offline",
                 },
             }
@@ -180,7 +186,7 @@ def create_app(host="127.0.0.1"):
                 set_overrides(data["overrides"])
         except ValueError as e:
             return jsonify({"error": str(e)}), 400
-        return jsonify(get_settings())
+        return api_get_scan_settings()
 
     @app.route("/")
     def index():
@@ -263,7 +269,12 @@ def create_app(host="127.0.0.1"):
     def start_scan():
         input_dir = (request.form.get("input_dir") or "").strip()
         if not input_dir or not Path(input_dir).is_dir():
-            return render_template("index.html", error=f"Not a directory: {input_dir}"), 400
+            return render_template(
+                "index.html",
+                error="Choose an existing folder or reconnect the drive and try again.",
+                attempted_dir=input_dir,
+                **_index_context(),
+            ), 400
 
         existing_job_id = _running_find_job_for(input_dir)
         if existing_job_id:
@@ -1826,7 +1837,7 @@ def create_app(host="127.0.0.1"):
 # "Network" item landed on the same page, which read as pointless -- real
 # on-page tabs plus a deliberate order fixes both complaints at once.
 _NAV_GROUPS = {
-    "sources": {"label": "Sources", "tabs": [("Scan", "index"), ("Cloud — Mounts", "mounts_page"), ("Cloud — Google Drive", "drive_form"), ("Email", "gmail_form"), ("Manage", "targets_page")]},
+    "sources": {"label": "Sources", "tabs": [("Scan", "index"), ("Mounts", "mounts_page"), ("Google Drive", "drive_form"), ("Gmail", "gmail_form"), ("Saved folders", "targets_page")]},
     "unlock": {"label": "Unlock", "tabs": [("Try", "item_unlock_form"), ("Crack wordlist", "wordlist_crack_form"), ("Vault", "vault_page"), ("Extract Key", "item_extract_key_form")]},
     "about": {"label": "About", "tabs": [("Update", "update_page"), ("Network", "network_page")]},
 }
@@ -1940,19 +1951,19 @@ PALETTES = [
     {
         "id": "archival",
         "name": "Archival",
-        "description": "Warm brass and gold on a ledger-dark ground -- the original, default look.",
-        "swatch": {"bg": "#14110d", "accent": "#d6a54f", "seal": "#c65340", "text": "#f2ead9"},
+        "description": "Paper and patina by day, ink and brass by night.",
+        "swatch": {"bg": "#142324", "accent": "#f2c66d", "seal": "#a03628", "text": "#f8f6ef"},
     },
     {
         "id": "graphite",
         "name": "Graphite",
-        "description": "Cooler graphite and ink, brass accents, a teal focus color -- an investigator's desk, not a vault.",
+        "description": "Cool slate with brass accents.",
         "swatch": {"bg": "#0d1316", "accent": "#d3a94f", "seal": "#e2574a", "text": "#dce6e2"},
     },
     {
         "id": "terminal",
         "name": "Terminal",
-        "description": "Amber-on-near-black with a cyan accent -- a terminal-tinted ledger.",
+        "description": "Amber with cyan details.",
         "swatch": {"bg": "#0b0906", "accent": "#ffb020", "seal": "#ff3b54", "text": "#efe4cc"},
     },
 ]
@@ -2717,7 +2728,7 @@ def _index_context():
         "volumes": list_mounted_volumes(),
         "findings_count": len(findings),
         "findings_needs_review_count": sum(1 for f in findings if f["balance"] != 0.0),
-        "scan_index_count": len(list_scanned_files()),
+        "scan_index_count": count_scanned_files(),
         "interrupted_scans": _interrupted_scans(),
         "interrupted_balance_checks": _interrupted_balance_checks(),
         "mounted_drives": [m for m in list_mounts() if m["is_mounted"]],

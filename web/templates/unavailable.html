@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Coin Finder · Unavailable{% endblock %}
+{% block content %}
+<h1>This page isn’t available</h1>
+<p role="alert">The link may have expired, or a background job may still be running.</p>
+<nav class="shortcuts" aria-label="Continue">
+  <a href="{{ url_for('jobs_page') }}">Check jobs</a>
+  <a href="{{ url_for('scans_page') }}">Past scans</a>
+  <a href="{{ url_for('index') }}">Return to scan</a>
+</nav>
+{% endblock %}

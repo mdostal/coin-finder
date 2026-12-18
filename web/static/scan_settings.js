@@ -53,6 +53,7 @@
   function loadSettings() {
     return fetch("/api/scan-settings")
       .then(function (resp) {
+        if (!resp.ok) throw new Error("Settings unavailable");
         return resp.json();
       })
       .then(render);
@@ -66,6 +67,7 @@
       body: JSON.stringify({ mode: mode }),
     })
       .then(function (resp) {
+        if (!resp.ok) throw new Error("Settings unavailable");
         return resp.json();
       })
       .then(function (settings) {
@@ -94,6 +96,7 @@
       body: JSON.stringify({ overrides: overrides }),
     })
       .then(function (resp) {
+        if (!resp.ok) throw new Error("Settings unavailable");
         return resp.json();
       })
       .then(function (settings) {
@@ -108,7 +111,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (!byId("resource-profile-card")) return;
 
-    loadSettings();
+    loadSettings().catch(function () {
+      setStatus("Could not load worker limits. Reload Settings to try again.");
+    });
 
     var autoBtn = byId("resource-profile-mode-auto");
     var customBtn = byId("resource-profile-mode-custom");
