@@ -3,28 +3,23 @@
 {% block title %}coin-finder -- mounts{% endblock %}
 {% block content %}
 {{ m.group_tabs('sources', extra=[('Guided setup', 'wizard_start')]) }}
-<h2>Mounts</h2>
-<p>Attach a multi-terabyte Google Drive or GCS bucket as a local-looking
-directory (via <a href="https://rclone.org/">rclone</a>) instead of
-downloading it first -- once mounted, scan it exactly like any local
-drive. Mounts are always read-only.</p>
+<h1>Mounts</h1>
+<p>Scan Google Drive or Cloud Storage as a read-only folder. Files load on demand over the network.</p>
 
-{% if error %}<div class="banner error">{{ error }}</div>{% endif %}
+{% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
 
 {% if not rclone_installed %}
 <div class="card">
-  <h3 style="margin-top:0">First time here?</h3>
-  <p>rclone isn't installed yet.</p>
-  <form method="post" action="{{ url_for('mounts_install_rclone') }}">
-    <button type="submit">Install now</button>
+  <h2>Connect a cloud drive</h2>
+  <p>First install rclone and macFUSE with Homebrew on macOS. This downloads software and may require system approval.</p>
+  <form method="post" action="{{ url_for('mounts_install_rclone') }}" onsubmit="return confirm('Install rclone and macFUSE with Homebrew?');">
+    <button type="submit">Install mount tools</button>
   </form>
-  <p class="subtle">Then connect an account -- the
-  <a href="{{ url_for('wizard_cloud') }}">setup wizard</a> walks through it
-  in-app (it opens your browser for the one unavoidable step, Google's own
-  sign-in/approval screen, then comes right back).</p>
+  <p>Next, <a href="{{ url_for('wizard_cloud') }}">connect an account</a> and approve access in your browser.</p>
 </div>
 {% endif %}
 
+{% if rclone_installed or mounts or remotes %}
 <div class="card">
   <h3 style="margin-top:0">Active mounts</h3>
   {% if mounts %}
@@ -60,7 +55,11 @@ drive. Mounts are always read-only.</p>
     </tbody>
   </table>
   {% else %}
-  <p class="empty">No active mounts.</p>
+  <div class="empty-state">
+    <h2>No cloud drives mounted</h2>
+    <p>A mount makes a cloud folder readable like a local one, so you can scan it.</p>
+    <a class="cta" href="{{ url_for('wizard_cloud') }}">Connect a cloud drive</a>
+  </div>
   {% endif %}
 </div>
 
@@ -90,8 +89,8 @@ drive. Mounts are always read-only.</p>
   {% endif %}
 
   <form class="inline-form" method="post" action="{{ url_for('mounts_mount') }}">
-    <label>Remote</label>
-    <select name="remote_name">
+    <label for="remote_name">Remote</label>
+    <select id="remote_name" name="remote_name">
       {% for r in remotes %}
       <option value="{{ r.name }}">{{ r.name }}</option>
       {% endfor %}
@@ -103,4 +102,5 @@ drive. Mounts are always read-only.</p>
   <p class="empty">No rclone remotes configured yet. <a href="{{ url_for('wizard_cloud') }}">Connect an account</a> to add one.</p>
   {% endif %}
 </div>
+{% endif %}
 {% endblock %}

@@ -1,7 +1,7 @@
 (function () {
   var THEME_KEY = "coin-finder-theme";
   var PALETTE_KEY = "coin-finder-palette";
-  var DEFAULT_THEME = "dark";
+  var DEFAULT_THEME = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   var DEFAULT_PALETTE = "archival";
 
   function currentTheme() {
@@ -19,7 +19,8 @@
     document.documentElement.setAttribute("data-theme", theme);
     var toggles = document.querySelectorAll(".theme-toggle-btn");
     for (var i = 0; i < toggles.length; i++) {
-      toggles[i].textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      toggles[i].textContent = "Dark mode";
+      toggles[i].setAttribute("aria-pressed", String(theme === "dark"));
     }
   }
 
@@ -33,6 +34,36 @@
     }
   }
 
+  // The one place a theme change is allowed to animate: a circle spreads from
+  // the toggle. Reduced motion (or no View Transitions) changes it at once.
+  function switchTheme(next, origin) {
+    function apply() {
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof document.startViewTransition !== "function") {
+      apply();
+      return;
+    }
+    var box = origin.getBoundingClientRect();
+    var x = box.left + box.width / 2;
+    var y = box.top + box.height / 2;
+    var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var root = document.documentElement;
+    root.classList.add("theme-wiping");
+    var transition = document.startViewTransition(apply);
+    transition.ready.then(function () {
+      root.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
+        { duration: 420, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+    transition.finished.catch(function () {}).then(function () {
+      root.classList.remove("theme-wiping");
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyTheme(currentTheme());
     applyPalette(currentPalette());
@@ -42,10 +73,9 @@
     // same localStorage-backed state.
     var toggles = document.querySelectorAll(".theme-toggle-btn");
     for (var i = 0; i < toggles.length; i++) {
-      toggles[i].addEventListener("click", function () {
+      toggles[i].addEventListener("click", function (event) {
         var next = currentTheme() === "dark" ? "light" : "dark";
-        localStorage.setItem(THEME_KEY, next);
-        applyTheme(next);
+        switchTheme(next, event.currentTarget);
       });
     }
 

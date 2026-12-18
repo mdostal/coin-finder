@@ -8,7 +8,6 @@ from tools.match_seed_phrases import (
     check_derived_balances,
     derive_candidate_addresses,
     load_phrases_from_file,
-    match_phrases,
     render_match_report,
 )
 
@@ -110,29 +109,29 @@ def test_report_includes_phrase_text_only_for_findings():
     assert "no balance found" in report.lower()
 
 
-@patch("tools.match_seed_phrases.load_service_for_coin")
-def test_cli_never_prints_phrase_text_to_stdout(mock_load_service, tmp_path):
-    fake_service = MagicMock()
-    fake_service.check_balance.return_value = 0.0
-    mock_load_service.return_value = fake_service
-
+def test_cli_never_prints_phrase_text_to_stdout(tmp_path):
     phrases_file = tmp_path / "phrases.txt"
     phrases_file.write_text(f"{TEST_VECTOR}\n")
     output_file = tmp_path / "matches.json"
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    # Note: this subprocess call is not mocked (real bip_utils derivation,
-    # but check_derived_balances is exercised via the CLI's own import of
-    # load_service_for_coin -- since we can't patch across a subprocess
-    # boundary, this test only checks stdout safety with real (fast, offline)
-    # derivation and accepts real network calls for the balance step.
+    # The parent process's mocks do not cross the subprocess boundary.
+    # Keep CLI parsing, reporting and stderr real, but never contact an explorer.
+    runner = """
+import runpy
+from unittest.mock import patch
+with patch("tools.check_wallet_balances._check_balance_with_retries", return_value=0.0):
+    runpy.run_path("tools/match_seed_phrases.py", run_name="__main__")
+"""
     result = subprocess.run(
-        [sys.executable, "tools/match_seed_phrases.py", str(phrases_file), str(output_file)],
+        [sys.executable, "-c", runner, str(phrases_file), str(output_file)],
         cwd=repo_root,
         capture_output=True,
         text=True,
         timeout=60,
     )
 
+    assert result.returncode == 0
+    assert output_file.is_file()
     assert TEST_VECTOR not in result.stdout
     assert TEST_VECTOR not in result.stderr

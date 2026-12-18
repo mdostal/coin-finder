@@ -35,9 +35,9 @@ def test_start_scan_disables_index_when_checkbox_unchecked(mock_create_job, mock
     assert call_args[4] is None  # index_db_path
 
 
-@patch("web.app.list_scanned_files")
-def test_index_page_shows_dedup_index_count(mock_list, client):
-    mock_list.return_value = [{"file_hash": "a", "file_path": "/a", "first_seen_at": 0}]
+@patch("web.app.count_scanned_files")
+def test_index_page_shows_dedup_index_count(mock_count, client):
+    mock_count.return_value = 1
     resp = client.get("/")
     assert resp.status_code == 200
     assert b"1 file" in resp.data

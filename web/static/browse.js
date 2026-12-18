@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const originalLabel = button.textContent;
       button.disabled = true;
-      button.textContent = "Waiting for Finder…";
+      button.textContent = "Waiting…";
 
       try {
         const resp = await fetch("/api/pick-path", {
