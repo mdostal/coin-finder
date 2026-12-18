@@ -80,9 +80,6 @@
     <a href="{{ url_for('network_page') }}">What goes online?</a>
   </aside>
 </div>
-{% if not findings_count and not scan_index_count %}
-<p class="first-run">New here? <a class="cta" href="{{ url_for('wizard_start') }}">Start guided setup</a></p>
-{% endif %}
 <nav class="shortcuts" aria-label="Other tools">
   <a href="{{ url_for('scans_page') }}">Past scans</a>
   <a href="{{ url_for('lookup_form') }}">Quick lookup</a>

@@ -562,7 +562,7 @@ pre {
 .conn-unknown { color: var(--text-dim); }
 
 .theme-toggle-btn {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   padding: 0.3rem 0.7rem;
   margin: 0;
   display: inline-flex;
@@ -1177,3 +1177,15 @@ input[type=text], input[type=password], input[type=number], textarea, select { b
 .keys { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 3rem; padding-block: 1.25rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: .88rem; }
 kbd { font: 600 .82rem var(--mono, ui-monospace, monospace); padding: .1rem .4rem; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg-inset); color: var(--text); }
 @media (hover: none) { .keys { display: none; } }
+
+:root[data-palette="archival"][data-theme="dark"] { --border: #4e6865; }
+.conn-status { font-size: .8rem; }
+@media (max-width: 760px), (pointer: coarse) { .keys { display: none; } }
+@media (max-width: 760px) {
+  .topnav, .page-tabs {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    padding-right: 1.5rem;
+  }
+}
+details > summary + ol, details > summary + p { margin-top: .75rem; }

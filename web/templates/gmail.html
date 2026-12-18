@@ -10,18 +10,17 @@
 
 {% if not bound %}
 <div class="card">
-  <h3 style="margin-top:0">Connect Gmail</h3>
-  <p>One-time setup, in your own Google account:</p>
-  <ol>
-    <li>Go to the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, create a project (or use an existing one -- the same one used for Google Drive works fine).</li>
-    <li>Enable the <strong>Gmail API</strong> for that project.</li>
-    <li>Create an <strong>OAuth client ID</strong> credential of type <strong>Desktop app</strong>.</li>
-    <li>Paste its client ID and client secret below.</li>
-  </ol>
-  <p class="subtle">Both are stored in your vault (Portunus), never as a
-  plaintext file -- the same place every saved password in this app lives.
-  The next step opens a real browser window for you to approve read-only
-  Gmail access; nothing is searched until you do.</p>
+  <h2>Connect Gmail</h2>
+  <p>You need a Google Cloud OAuth client for your own account (about five minutes, once). Coin Finder asks for read-only access and searches nothing until you approve it in your browser.</p>
+  <details>
+    <summary>How to get a client ID and secret</summary>
+    <ol>
+      <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> and create a project, or reuse the one from Google Drive.</li>
+      <li>Enable the <strong>Gmail API</strong> for that project.</li>
+      <li>Create an <strong>OAuth client ID</strong> of type <strong>Desktop app</strong>.</li>
+      <li>Paste its client ID and client secret below.</li>
+    </ol>
+  </details>
   <form method="post" action="{{ url_for('gmail_connect') }}">
     <label for="client_id">Client ID</label>
     <input type="text" id="client_id" name="client_id" placeholder="1234567890-abc.apps.googleusercontent.com" required>
@@ -29,6 +28,7 @@
     <input type="password" id="client_secret" name="client_secret" required>
     <button type="submit">Connect Gmail</button>
   </form>
+  <p class="subtle">Both values go into your encrypted vault, never a plaintext file.</p>
 </div>
 {% else %}
 <div class="banner" style="background:var(--bg-raised);border-color:var(--border);color:var(--text-dim)">
