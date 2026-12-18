@@ -60,3 +60,8 @@ copy.addEventListener("click", async () => {
   }
 });
 
+
+// Wide screens show every capability at once; narrow ones keep the first open to stay short.
+if (matchMedia("(min-width: 801px)").matches) {
+  document.querySelectorAll("#features details").forEach(item => { item.open = true; });
+}

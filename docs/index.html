@@ -18,6 +18,7 @@
     <a class="brand" href="#main"><img src="assets/icon/icon-256.png" width="40" height="40" alt="">Coin Finder</a>
     <nav aria-label="Guide">
       <a href="#preview">Preview</a>
+      <a href="#features">Features</a>
       <a href="#workflow">How it works</a>
       <a href="#install">Install</a>
     </nav>
@@ -104,16 +105,15 @@
 
   <section id="features">
     <h2>What you can investigate</h2>
-    <div class="shots">
-      <figure>
-        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/scan-dark.webp"><img src="assets/shots/scan-light.webp" width="1120" height="700" loading="lazy" alt="The scan screen: a folder path field with Browse, a Start scan button and a note about what goes online."></picture>
-        <figcaption>Scan a folder you own. Local discovery works offline.</figcaption>
-      </figure>
-      <figure>
-        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/settings-dark.webp"><img src="assets/shots/settings-light.webp" width="1120" height="700" loading="lazy" alt="The settings screen: dark mode switch and three color palettes."></picture>
-        <figcaption>Three palettes, each with a light and dark mode.</figcaption>
-      </figure>
-    </div>
+    <figure class="shot">
+      <picture>
+        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/shots/scan-m-dark.webp">
+        <source media="(max-width: 640px)" srcset="assets/shots/scan-m-light.webp">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/shots/scan-d-dark.webp">
+        <img src="assets/shots/scan-d-light.webp" width="1100" height="650" loading="lazy" alt="The Coin Finder scan screen: a folder path field with Browse, a Start scan button, a findings count and a note about what goes online.">
+      </picture>
+      <figcaption>The real scan screen. Pick a folder you own; local discovery works offline.</figcaption>
+    </figure>
     <div class="features">
       <details open>
         <summary>Search drives and email</summary>
@@ -141,11 +141,19 @@
       <li class="local"><span class="tag">Stays on this computer</span><strong>02 · Review locally</strong>Inspect matches in the local web app. A staged copy is a safe duplicate of each wallet file. Protect the output folder like your original wallet.</li>
       <li class="online"><span class="tag">Only if you choose</span><strong>03 · Check online</strong>Select which public addresses to send to blockchain explorers (public lookup websites). Providers can link requests to your IP. Results save as they arrive.</li>
     </ol>
-    <aside><strong>What leaves your computer?</strong> <ul>
-      <li>Cloud scans read through Google with your permission.</li>
-      <li>Connectivity probes and update checks go online.</li>
-      <li>Optional AI setup help sends your question to Anthropic. Never enter secrets there.</li>
-    </ul>Disconnect before unlocking or exporting keys.</aside>
+    <aside>
+      <strong>What leaves your computer?</strong>
+      <table>
+        <thead><tr><th scope="col">Service</th><th scope="col">What it receives</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blockchain explorers</th><td>Public addresses you select</td><td>Only when you check balances</td></tr>
+          <tr><th scope="row">Google Drive and Gmail</th><td>Your sign-in and file requests</td><td>Only after you connect an account</td></tr>
+          <tr><th scope="row">Connectivity and update checks</th><td>A version and network probe</td><td>While the app is open</td></tr>
+          <tr><th scope="row">Optional AI setup help</th><td>The question you type. Never enter secrets.</td><td>Only if you ask</td></tr>
+        </tbody>
+      </table>
+      Disconnect before unlocking or exporting keys.
+    </aside>
   </section>
 
   <section id="install">
@@ -154,6 +162,7 @@
       <li>macOS or Linux with a terminal</li>
       <li>Git and Python 3.12</li>
       <li>A copy of a backup you own</li>
+      <li>Source build today: no signed installer yet</li>
     </ul>
     <div class="terminal">
       <button hidden id="copy">Copy commands</button>
