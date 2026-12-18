@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
-{% block title %}coin-finder{% endblock %}
+{% block title %}Coin Finder · Scan{% endblock %}
 {% block content %}
 {{ m.group_tabs('sources', extra=[('Guided setup', 'wizard_start')]) }}
 {% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
@@ -62,10 +62,10 @@
 {% endif %}
 
 <h1>Find wallet backups</h1>
-<p>Choose a folder or drive you own. Local discovery works offline.</p>
+<p>Search a folder or drive you own. Local discovery works offline.</p>
 <div class="scan-layout">
   <form class="card scan-form" method="post" action="{{ url_for('start_scan') }}">
-    {{ m.path_input("Directory to scan", "input_dir", mode="directory", value=attempted_dir|default(""), placeholder="Choose a folder or paste its path", required=True) }}
+    {{ m.path_input("Directory to scan", "input_dir", mode="directory", value=attempted_dir|default(""), placeholder="Paste a folder path", required=True) }}
     <label class="radio-row"><input type="checkbox" name="dedup_index" value="1"{% if attempted_dir is undefined or request.form.get("dedup_index") %} checked{% endif %}> Skip identical files from earlier scans</label>
     <button type="submit">Start scan</button>
   </form>

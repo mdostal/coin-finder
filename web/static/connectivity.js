@@ -5,7 +5,8 @@
   function render(data) {
     var status = data.network_status;
     el.className = "conn-status conn-" + status.toLowerCase();
-    el.textContent = "• " + status;
+    var label = "• " + status;
+    if (el.textContent !== label) el.textContent = label;
 
     var lines = Object.keys(data.features).map(function (key) {
       return key + ": " + data.features[key];
@@ -19,7 +20,8 @@
       .then(render)
       .catch(function () {
         el.className = "conn-status conn-unknown";
-        el.textContent = "• status unavailable";
+        if (el.textContent !== "• Unknown") el.textContent = "• Unknown";
+        el.title = "Can’t check connectivity. Disconnect before working with secrets.";
       })
       .finally(function () {
         setTimeout(poll, 10000);

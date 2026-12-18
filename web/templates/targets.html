@@ -8,7 +8,7 @@
 {% if error %}<div class="banner error" role="alert">{{ error }}</div>{% endif %}
 
 <div class="card">
-  <h3 style="margin-top:0">Save a location</h3>
+  <h2>Save a location</h2>
   <form class="inline-form" method="post" action="{{ url_for('targets_add') }}">
     <label for="folder-label">Label</label>
     <input type="text" name="label" id="folder-label" placeholder="Example archive" required>
@@ -52,7 +52,7 @@
 {% endif %}
 
 <div class="card">
-  <h3 style="margin-top:0">Detected volumes</h3>
+  <h2>Detected volumes</h2>
   <p class="subtle">Mounted drives you haven’t saved yet (macOS).</p>
   {% set unbound = volumes | rejectattr("is_bound") | list %}
   {% if unbound %}
