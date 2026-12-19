@@ -68,6 +68,15 @@ def record_scanned_file(file_hash, file_path, results, db_path=DEFAULT_DB_PATH):
         conn.close()
 
 
+def count_scanned_files(db_path=DEFAULT_DB_PATH):
+    """Count index entries without sorting and loading every path on the scan page."""
+    conn = _connect(db_path)
+    try:
+        return conn.execute("SELECT COUNT(*) FROM scanned_files").fetchone()[0]
+    finally:
+        conn.close()
+
+
 def list_scanned_files(db_path=DEFAULT_DB_PATH):
     """:return: [{"file_hash", "file_path", "first_seen_at"}, ...], newest first."""
     conn = _connect(db_path)

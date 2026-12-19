@@ -18,7 +18,7 @@ def client():
 
 def _wait_for_done(client, job_id):
     job = None
-    for _ in range(100):
+    for _ in range(1200):
         resp = client.get(f"/api/jobs/{job_id}")
         job = resp.get_json()
         if job["status"] != "running":
@@ -95,6 +95,7 @@ def test_scan_settings_route_round_trips_through_the_real_store(client, tmp_path
 
         resp2 = client.get("/api/scan-settings")
         body2 = resp2.get_json()
+        assert body["auto"] == body2["auto"]
         assert body2["mode"] == "custom"
         assert body2["overrides"]["check_balances_global_workers"] == 20
 

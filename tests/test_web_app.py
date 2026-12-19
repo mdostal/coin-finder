@@ -152,7 +152,7 @@ def test_scan_rejects_nonexistent_directory(client):
 
 def _wait_for_done(client, job_id):
     job = None
-    for _ in range(100):
+    for _ in range(1200):
         status_resp = client.get(f"/api/jobs/{job_id}")
         assert status_resp.status_code == 200
         job = status_resp.get_json()

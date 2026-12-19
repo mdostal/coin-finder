@@ -69,3 +69,14 @@ def test_connect_creates_parent_directory(tmp_path):
     db_path = tmp_path / "nested" / "dir" / "scan_index.db"
     record_scanned_file(hash_file_bytes(b"a"), "/a.dat", {}, db_path=db_path)
     assert db_path.exists()
+
+
+def test_scan_count_ignores_identical_copies(tmp_path):
+    from tools.scan_index import count_scanned_files, record_scanned_file
+
+    db = tmp_path / "index.db"
+    assert count_scanned_files(db) == 0
+    record_scanned_file("example-a", "original", {}, db)
+    record_scanned_file("example-a", "copy", {}, db)
+    record_scanned_file("example-b", "second", {}, db)
+    assert count_scanned_files(db) == 2

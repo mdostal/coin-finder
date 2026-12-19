@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Finder · tokens-preview</title>
+<style>
+@font-face{font-family:Fraunces;src:url(../../web/static/fonts/fraunces-variable.woff2);font-weight:400 700}
+body{margin:auto;padding:4vw;max-width:1100px;font:16px/1.5 system-ui;color:#142324;background:#f8f6ef}
+h1,h2,.display{font-family:Fraunces,Georgia,serif}h1{font-size:clamp(36px,6vw,72px);margin:0}
+section,header,details{padding:clamp(16px,3vw,36px);background:white;border-radius:20px;margin:24px 0}
+header,.sample{background:#142324;color:#f8f6ef}h2{font-size:32px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.box{background:#145d58;color:white;text-align:center;padding:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145d58}.sample b{display:inline-block;background:#f2c66d;color:#142324;padding:12px 24px;border-radius:6px}
+</style></head><body><header><h1>Design tokens</h1>Coin Finder</header><section><h2>Color</h2><div class="grid"><article><div style="height:126px;background:#F2C66D;border-radius:12px"></div>
+<h3>Brass · primary</h3><code>#F2C66D<br>rgb(242, 198, 109)<br>cmyk(0, 18, 55, 5)<br>PMS Approx. 141 C</code>
+<p>Primary actions on dark backgrounds, with ink text</p><small>White 1.61∶1 fails AA · Black 13.07∶1 AA</small></article>
+<article><div style="height:126px;background:#145D58;border-radius:12px"></div>
+<h3>Patina · secondary</h3><code>#145D58<br>rgb(20, 93, 88)<br>cmyk(78, 0, 5, 64)<br>PMS Approx. 330 C</code>
+<p>Links and primary actions on paper</p><small>White 7.67∶1 AA · Black 2.74∶1 fails AA</small></article>
+<article><div style="height:126px;background:#142324;border-radius:12px"></div>
+<h3>Ink · neutral</h3><code>#142324<br>rgb(20, 35, 36)<br>cmyk(44, 3, 0, 86)<br>PMS Approx. 5463 C</code>
+<p>Reading text and dark panels</p><small>White 16.21∶1 AA · Black 1.30∶1 fails AA</small></article>
+<article><div style="height:126px;background:#F8F6EF;border-radius:12px"></div>
+<h3>Paper · surface</h3><code>#F8F6EF<br>rgb(248, 246, 239)<br>cmyk(0, 1, 4, 3)<br>PMS Approx. 7499 C</code>
+<p>Canvas and reverse text</p><small>White 1.08∶1 fails AA · Black 19.42∶1 AA</small></article>
+</div></section><section><h2>Typography</h2><div class="grid"><article style="font-family:Fraunces, Georgia, serif"><h3 style="font-size:48px;margin:0">Fraunces</h3>Titles<div style="font-weight:400"><span style="font-size:64px">Aa</span> Regular 400 · Body copy<br>Review the original file before archiving.</div><div style="font-weight:600"><span style="font-size:64px">Aa</span> Semibold 600 · Actions and headings<br>Review the original file before archiving.</div><div style="font-weight:700"><span style="font-size:64px">Aa</span> Bold 700 · Key values<br>Review the original file before archiving.</div><p style="font-size:12px">xs · 12px · Backup</p><p style="font-size:14px">sm · 14px · Backup</p><p style="font-size:16px">base · 16px · Backup</p><p style="font-size:20px">lg · 20px · Backup</p><p style="font-size:24px">xl · 24px · Backup</p><p style="font-size:32px">2xl · 32px · Backup</p><p style="font-size:40px">3xl · 40px · Backup</p></article><article style="font-family:system-ui"><h3 style="font-size:48px;margin:0">system-ui</h3>Reading<div style="font-weight:400"><span style="font-size:64px">Aa</span> Regular 400 · Body copy<br>Review the original file before archiving.</div><div style="font-weight:600"><span style="font-size:64px">Aa</span> Semibold 600 · Actions and headings<br>Review the original file before archiving.</div><div style="font-weight:700"><span style="font-size:64px">Aa</span> Bold 700 · Key values<br>Review the original file before archiving.</div><p style="font-size:12px">xs · 12px · Backup</p><p style="font-size:14px">sm · 14px · Backup</p><p style="font-size:16px">base · 16px · Backup</p><p style="font-size:20px">lg · 20px · Backup</p><p style="font-size:24px">xl · 24px · Backup</p><p style="font-size:32px">2xl · 32px · Backup</p><p style="font-size:40px">3xl · 40px · Backup</p></article></div></section><section><h2>Spacing</h2><div class="row"><div><div style="background:#145d58;width:4px;height:4px"></div>4px</div><div><div style="background:#145d58;width:8px;height:8px"></div>8px</div><div><div style="background:#145d58;width:12px;height:12px"></div>12px</div><div><div style="background:#145d58;width:16px;height:16px"></div>16px</div><div><div style="background:#145d58;width:24px;height:24px"></div>24px</div><div><div style="background:#145d58;width:32px;height:32px"></div>32px</div><div><div style="background:#145d58;width:48px;height:48px"></div>48px</div><div><div style="background:#145d58;width:64px;height:64px"></div>64px</div></div><h2>Corner radius</h2><div class="row"><div class="box" style="border-radius:6px">small · 6px</div><div class="box" style="border-radius:12px">medium · 12px</div><div class="box" style="border-radius:20px">large · 20px</div><div class="box" style="border-radius:9999px">full · 9999px</div></div></section><details><summary>Copy token JSON</summary><pre>{
+  &quot;color&quot;: {
+    &quot;primary&quot;: {
+      &quot;type&quot;: &quot;color&quot;,
+      &quot;value&quot;: &quot;#F2C66D&quot;
+    },
+    &quot;secondary&quot;: {
+      &quot;type&quot;: &quot;color&quot;,
+      &quot;value&quot;: &quot;#145D58&quot;
+    },
+    &quot;neutral&quot;: {
+      &quot;type&quot;: &quot;color&quot;,
+      &quot;value&quot;: &quot;#142324&quot;
+    },
+    &quot;surface&quot;: {
+      &quot;type&quot;: &quot;color&quot;,
+      &quot;value&quot;: &quot;#F8F6EF&quot;
+    }
+  },
+  &quot;typography&quot;: {
+    &quot;font-heading&quot;: {
+      &quot;type&quot;: &quot;fontFamily&quot;,
+      &quot;value&quot;: &quot;Fraunces&quot;
+    },
+    &quot;font-body&quot;: {
+      &quot;type&quot;: &quot;fontFamily&quot;,
+      &quot;value&quot;: &quot;system-ui&quot;
+    },
+    &quot;scale-xs&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;12px&quot;
+    },
+    &quot;scale-sm&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;14px&quot;
+    },
+    &quot;scale-base&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;16px&quot;
+    },
+    &quot;scale-lg&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;20px&quot;
+    },
+    &quot;scale-xl&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;24px&quot;
+    },
+    &quot;scale-2xl&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;32px&quot;
+    },
+    &quot;scale-3xl&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;40px&quot;
+    }
+  },
+  &quot;spacing&quot;: {
+    &quot;1&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;4px&quot;
+    },
+    &quot;2&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;8px&quot;
+    },
+    &quot;3&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;12px&quot;
+    },
+    &quot;4&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;16px&quot;
+    },
+    &quot;6&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;24px&quot;
+    },
+    &quot;8&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;32px&quot;
+    },
+    &quot;12&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;48px&quot;
+    },
+    &quot;16&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;64px&quot;
+    }
+  },
+  &quot;border-radius&quot;: {
+    &quot;small&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;6px&quot;
+    },
+    &quot;medium&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;12px&quot;
+    },
+    &quot;large&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;20px&quot;
+    },
+    &quot;full&quot;: {
+      &quot;type&quot;: &quot;dimension&quot;,
+      &quot;value&quot;: &quot;9999px&quot;
+    }
+  }
+}
+</pre></details></body></html>
