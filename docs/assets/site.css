@@ -17,7 +17,7 @@
   scroll-padding-top: 6rem;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: var(--cf-color-surface);
     --paper: #0d1a1c;
     --accent: var(--cf-color-primary);
@@ -25,6 +25,16 @@
     --line: #69837e;
     --panel: var(--cf-color-neutral);
   }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: var(--cf-color-surface);
+  --paper: #0d1a1c;
+  --accent: var(--cf-color-primary);
+  --muted: #c0d3ce;
+  --line: #69837e;
+  --panel: var(--cf-color-neutral);
 }
 * { box-sizing: border-box; }
 body {
@@ -60,8 +70,9 @@ p { color: var(--muted); max-width: 72ch; margin: .75rem 0 1.25rem; }
 .art { color: var(--cf-color-neutral); --paper: var(--cf-color-surface); }
 .art svg { display: block; width: 100%; }
 @media (prefers-color-scheme: dark) {
-  .art svg > circle { stroke: var(--muted); }
+  :root:not([data-theme="light"]) .art svg > circle { stroke: var(--muted); }
 }
+:root[data-theme="dark"] .art svg > circle { stroke: var(--muted); }
 .label { color: var(--accent); font: 700 .875rem/1.5 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
 button, .primary {
   background: var(--accent);
@@ -190,3 +201,24 @@ aside tbody th { font-weight: 650; }
   @keyframes tick { from { transform: scale(.6); opacity: 0; } }
   .terminal [role=status]:not(:empty) { animation: tick 220ms ease-out; }
 }
+
+/* Theme button, and screenshots that follow the chosen theme (not only the OS setting). */
+.theme-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; min-width: 44px; padding: 0 .8rem; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--cf-border-radius-small); font: 650 .9rem/1.4 system-ui; cursor: pointer; }
+.theme-btn svg { width: 18px; height: 18px; flex: none; }
+.theme-btn:focus-visible { outline-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .theme-btn:hover { background: var(--panel); } }
+.shot-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot-light { display: none; } :root:not([data-theme="light"]) .shot-dark { display: block; } }
+:root[data-theme="dark"] .shot-light { display: none; }
+:root[data-theme="dark"] .shot-dark { display: block; }
+@media (max-width: 640px) { .theme-btn .lbl { display: none; } }
+
+/* Scroll reveal: motion.js adds rv-wait only below the fold, and never under reduced motion. */
+.rv-wait { opacity: 0; transform: translateY(14px); }
+.rv-in { opacity: 1; transform: none; transition: opacity var(--mk-slow) var(--mk-ease-out), transform var(--mk-slow) var(--mk-ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .rv-wait { opacity: 1; transform: none; }
+}
+/* The same still end state when the page is told to reduce motion (html[data-motion="reduce"]). */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-motion="reduce"] .rv-wait { opacity: 1; transform: none; }
