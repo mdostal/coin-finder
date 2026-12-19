@@ -5,23 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coin Finder · Find lost wallet backups</title>
   <meta name="description" content="Search your own drives for Bitcoin and other wallet files. Review the evidence locally before deciding which addresses to check online.">
+  <link rel="canonical" href="https://mdostal.github.io/coin-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coin Finder">
+  <meta property="og:url" content="https://mdostal.github.io/coin-finder/">
+  <meta property="og:title" content="Coin Finder · Find lost wallet backups">
+  <meta property="og:description" content="Search your own drives for Bitcoin and other wallet files. Review the evidence locally before deciding which addresses to check online.">
+  <meta property="og:image" content="https://mdostal.github.io/coin-finder/assets/icon/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="The Coin Finder mark">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Coin Finder · Find lost wallet backups">
+  <meta name="twitter:description" content="Search your own drives for Bitcoin and other wallet files. Review the evidence locally before deciding which addresses to check online.">
+  <meta name="twitter:image" content="https://mdostal.github.io/coin-finder/assets/icon/icon-512.png">
   <link rel="icon" href="assets/icon/icon-32.png">
   <link rel="apple-touch-icon" href="assets/icon/icon-180.png">
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/motion-kit.css">
+  <style>:root { --mk-slow: 520ms; }</style>
   <script defer src="assets/site.js"></script>
+  <script type="module" src="assets/motion.js"></script>
+  <script>try{var t=localStorage.getItem('coin-finder-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#main"><img src="assets/icon/icon-256.png" width="40" height="40" alt="">Coin Finder</a>
+    <a class="brand" href="#main"><img src="assets/icon/icon-80.webp" width="40" height="40" alt="">Coin Finder</a>
     <nav aria-label="Guide">
       <a href="#preview">Preview</a>
       <a href="#features">Features</a>
       <a href="#workflow">How it works</a>
       <a href="#install">Install</a>
     </nav>
+    <button class="theme-btn" type="button" data-theme-btn aria-label="Colour theme: auto. Change theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      <span class="lbl">Theme: auto</span>
+    </button>
     <a class="repo" href="https://github.com/mdostal/coin-finder">GitHub ↗</a>
   </div>
 </header>
@@ -83,7 +105,7 @@
       <div class="panels">
         <div class="stage" id="scan">
           <div><h3>Search a backup</h3><p>Local discovery checks file names and contents. You can pause and resume from Jobs.</p></div>
-          <dl><dt>Example archive</dt><dd>✓ Scan complete</dd><dt>Files checked</dt><dd>1,248</dd><dt>Duplicates skipped</dt><dd>312</dd><dt>Possible wallets</dt><dd>4 files</dd></dl>
+          <dl><dt>Example archive</dt><dd><span data-check>✓</span> Scan complete</dd><dt>Files checked</dt><dd><span data-roll-from="0,000">1,248</span></dd><dt>Duplicates skipped</dt><dd><span data-roll-from="000">312</span></dd><dt>Possible wallets</dt><dd><span data-roll-from="0">4</span> files</dd></dl>
         </div>
         <div class="stage" id="findings">
           <div><h3>Review four matches</h3><p>Four possible wallets in 1,248 files. Star a file to add it to the example watchlist.</p></div>
@@ -106,11 +128,13 @@
   <section id="features">
     <h2>What you can investigate</h2>
     <figure class="shot">
-      <picture>
-        <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/shots/scan-m-dark.webp">
+      <picture class="shot-light">
         <source media="(max-width: 640px)" srcset="assets/shots/scan-m-light.webp">
-        <source media="(prefers-color-scheme: dark)" srcset="assets/shots/scan-d-dark.webp">
-        <img src="assets/shots/scan-d-light.webp" width="1100" height="650" loading="lazy" alt="The Coin Finder scan screen: a folder path field with Browse, a Start scan button, a findings count and a note about what goes online.">
+        <img src="assets/shots/scan-d-light.webp" width="1100" height="650" loading="lazy" decoding="async" alt="The Coin Finder scan screen: a folder path field with Browse, a Start scan button, a findings count and a note about what goes online.">
+      </picture>
+      <picture class="shot-dark">
+        <source media="(max-width: 640px)" srcset="assets/shots/scan-m-dark.webp">
+        <img src="assets/shots/scan-d-dark.webp" width="1100" height="650" loading="lazy" decoding="async" alt="The Coin Finder scan screen: a folder path field with Browse, a Start scan button, a findings count and a note about what goes online.">
       </picture>
       <figcaption>The real scan screen. Pick a folder you own; local discovery works offline.</figcaption>
     </figure>
@@ -181,10 +205,11 @@ python web/app.py</code></pre>
   </section>
 </main>
 <footer class="wrap bar">
-  <span>Coin Finder · MIT</span>
+  <span>Coin Finder · <a href="https://github.com/mdostal/coin-finder/blob/main/LICENSE">MIT license</a></span>
   <a href="https://github.com/mdostal/coin-finder/blob/main/CHANGELOG.md">Changelog</a>
   <a href="https://github.com/mdostal/coin-finder/blob/main/docs/wallet_recovery_reference.md">Wallet recovery reference</a>
   <a href="https://github.com/mdostal/coin-finder/issues">Report an issue ↗</a>
+  <a href="https://tools.mdostal.com">More tools</a>
 </footer>
 </body>
 </html>
