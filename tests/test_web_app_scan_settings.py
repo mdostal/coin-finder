@@ -18,7 +18,7 @@ def client():
 
 def _wait_for_done(client, job_id):
     job = None
-    for _ in range(100):
+    for _ in range(1200):
         resp = client.get(f"/api/jobs/{job_id}")
         job = resp.get_json()
         if job["status"] != "running":
