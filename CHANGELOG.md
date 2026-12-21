@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Zcash balance checks work again.** They called `api.zcha.in`, which is
+  down, so every Zcash lookup failed. They now use the ZecBlock API
+  (`api.zecblock.com/v1/addresses/{address}`) and read the zatoshi balance.
+
 ## [0.59.0] - 2026-09-03
 
 ### Fixed
